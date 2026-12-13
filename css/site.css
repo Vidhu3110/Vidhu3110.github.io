@@ -1044,3 +1044,7 @@ html.reduced .crt::before, html.reduced .crt::after { display: none; }
 .units--products .unit h3 { text-shadow: 0 0 .5em rgb(var(--fg-rgb) / .45); }
 .unit__tag { display: inline-block; white-space: nowrap; margin: .3rem 0 0 .6ch; line-height: 1.5; padding: 0 .6ch; font-size: .85em; color: var(--bg); background: var(--fg); border-radius: 2px; }
 .work__sub { margin: 3rem 0 1.5rem; font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+
+/* oriel note + arch command ------------------------------------------------- */
+.project__note { margin: 1rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.t-arch { display: block; white-space: pre; overflow-x: auto; margin: .25rem 0 .5rem; line-height: 1.35; }

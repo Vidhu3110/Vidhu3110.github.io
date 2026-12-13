@@ -38,7 +38,7 @@ export function createCommands(io) {
           'Lead AI Engineer @ Altiusoft\n\n',
           'Built Clarion, Eklavya and Talent AI from scratch (try ', cmdButton('altiusoft'), ').\n',
           'Day to day: LLM agents, document AI with OCR and RAG, LLM observability.\n',
-          'On the side: Casii, on-device Hinglish speech AI for iPhone.\n',
+          'On the side: ', cmdButton('oriel'), ', a Mac browser with a private AI sidebar,\nand ', cmdButton('casii'), ', on-device Hinglish speech AI for iPhone.\n',
           'Currently learning Rust.\n\n',
           dim('habits: automate anything I do twice, keep personal data on-device,\n        pair-program with Claude Code'),
         );
@@ -66,10 +66,30 @@ export function createCommands(io) {
       run() {
         return block(
           kv([
+            [cmdButton('oriel'), 'Mac browser whose AI sidebar reads your tabs on-device (proprietary)'],
             [cmdButton('casii'), 'iPhone app: all-day Hinglish transcription, entirely on-device'],
             [cmdButton('greenroom'), 'local-first interview-prep workspace with an AI coach'],
-            [cmdButton('neetcode'), 'NeetCode solutions in C++, synced automatically'],
           ]),
+        );
+      },
+    },
+
+    oriel: {
+      desc: 'Mac browser with a private AI sidebar',
+      run() {
+        return block(
+          hot('Oriel'), dim('  (proprietary)'), '\n',
+          'A Mac browser whose AI sidebar answers questions about your open tabs,\nusing Apple\u2019s on-device model.\n',
+          kv([
+            ['privacy', 'mail and banking tabs never reach a model unless you share them'],
+            ['long pages', 'read in parts and combined; never cut off silently'],
+            ['models', 'Apple Foundation Models on-device; Private Cloud Compute opt-in'],
+            ['isolation', 'Tauri draws the app; every tab is a bare WKWebView with no bridge into it'],
+            ['passwords', 'saved in the Keychain, unlocked with Touch ID'],
+            ['stack', 'Rust, Tauri 2, wry, WebKit, Swift, Foundation Models'],
+            ['source', ['not public. ', ext(`mailto:${EMAIL}?subject=Oriel`, 'Write to me'), ' about access.']],
+          ]),
+          '\nSee how it fits together: ', cmdButton('arch oriel', 'arch oriel'), '.',
         );
       },
     },
@@ -147,14 +167,68 @@ export function createCommands(io) {
       },
     },
 
-    neetcode: {
-      desc: 'DSA practice, synced live',
-      aliases: ['dsa', 'leetcode'],
-      run() {
+    arch: {
+      desc: 'system design: oriel or casii, drawn',
+      aliases: ['design', 'architecture'],
+      complete: ['oriel', 'casii'],
+      run(args) {
+        const which = (args[0] || 'oriel').toLowerCase();
+        const diagrams = {
+          oriel: `oriel.arch: how a question about your tabs gets answered
+
+ you ─ask─▶ sidebar        tauri webview
+              │
+ tabs ─text─▶ page reader  evaluate_script
+ mail ──✕     │            (private: not read)
+              ▼
+            privacy gate   mail, banks stay out
+              │
+              ▼
+            fit or split   too long: parts, notes
+              │
+              ▼
+            llm provider ┄┄▶ private cloud (opt-in)
+              │
+              ▼
+            on-device model  FoundationModels
+              │
+ sidebar ◀────┘  answer streams back
+
+ swift bridges: FoundationModels · Keychain · Touch ID`,
+          casii: `casii.arch: a day of talking, into reminders
+
+ voice ─▶ microphone     AVAudioEngine
+              │
+              ▼
+          voice gate ─✕─▶ silence: deleted
+              │
+              ▼
+          WhisperKit     Hinglish, on the ANE
+              │
+              ▼
+          conversation   a 4-min gap splits
+              │
+              ▼
+          speakers       WeSpeaker + PLDA
+              │
+              ▼
+          commitments ─▶ reminder
+              │
+              ▼
+          nightly job    re-transcribe, summarize
+              │
+              ▼
+          seal the day   Secure Enclave, Face ID
+
+ every stage's state lives in SQLite: crash, resume`,
+        };
+        if (!diagrams[which]) {
+          return block(h('span', { class: 'err' }, `arch: no diagram called "${which}".`), ' Try ', cmdButton('arch oriel', 'oriel'), ' or ', cmdButton('arch casii', 'casii'), '.');
+        }
+        const other = which === 'oriel' ? 'casii' : 'oriel';
         return block(
-          'I solve NeetCode problems in C++.\n',
-          'Every solution syncs automatically to ', ext(`${GH}/DSA`, 'github.com/Vidhu3110/DSA'), '\n',
-          dim('Open it for the live count; it changes faster than this page does.'),
+          h('span', { class: 't-arch' }, diagrams[which]),
+          dim('next: '), cmdButton(`arch ${other}`, `arch ${other}`), dim('  ·  animated version in the '), h('a', { href: '#design' }, 'System design'), dim(' section'),
         );
       },
     },
@@ -203,7 +277,7 @@ export function createCommands(io) {
       hidden: true,
       run() {
         return block(
-          [['about.txt', 'whoami'], ['altiusoft/', 'altiusoft'], ['casii/', 'casii'], ['greenroom/', 'greenroom'], ['dsa/', 'neetcode'], ['contact.txt', 'contact']]
+          [['about.txt', 'whoami'], ['altiusoft/', 'altiusoft'], ['oriel/', 'oriel'], ['casii/', 'casii'], ['greenroom/', 'greenroom'], ['design/', 'arch'], ['contact.txt', 'contact']]
             .map(([file, cmd], i) => [i ? '  ' : '', cmdButton(cmd, file)]),
         );
       },
@@ -215,7 +289,7 @@ export function createCommands(io) {
         const file = args[0] || '';
         if (file === 'about.txt') return commands.whoami.run([]);
         if (file === 'contact.txt') return commands.contact.run([]);
-        if (['altiusoft', 'altiusoft/', 'casii', 'casii/', 'greenroom', 'greenroom/', 'dsa', 'dsa/'].includes(file)) return block(`cat: ${file}: Is a directory. Try `, cmdButton(file.replace('/', '').replace('dsa', 'neetcode')), '.');
+        if (['altiusoft', 'altiusoft/', 'oriel', 'oriel/', 'casii', 'casii/', 'greenroom', 'greenroom/', 'design', 'design/'].includes(file)) return block(`cat: ${file}: Is a directory. Try `, cmdButton(file.replace('/', '').replace('design', 'arch')), '.');
         return block(`cat: ${file || 'missing file operand'}${file ? ': No such file' : ''}. Try `, cmdButton('ls'), '.');
       },
     },
