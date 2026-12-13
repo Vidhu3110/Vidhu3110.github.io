@@ -91,7 +91,7 @@ def main():
 
     img = glow_text(img, (70, 175), "VIDHU", mono_bold, BRIGHT)
     img = glow_text(img, (70, 290), "SINHA", mono_bold, BRIGHT)
-    img = glow_text(img, (74, 430), "> AI / LLM Engineer", mono, FG, glow=8, split=0)
+    img = glow_text(img, (74, 430), "> Lead AI Engineer @ Altiusoft", mono, FG, glow=8, split=0)
     d = ImageDraw.Draw(img)
     d.text((74, 560), "vidhu3110.github.io", font=mono_small, fill=tuple(int(c * 0.6) for c in FG))
     img = scanlines(img)

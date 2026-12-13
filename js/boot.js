@@ -11,7 +11,7 @@ const LINES = [
   ['OK', 'whisper-hinglish.mlmodelc loaded'],
   ['OK', 'pyannote speaker models: core ml ready'],
   ['OK', 'secure enclave: day sealed'],
-  ['OK', 'llm agents online: docs, ocr, rag'],
+  ['OK', 'altiusoft: clarion, eklavya, talent-ai online'],
   ['OK', 'langfuse tracing attached'],
   ['WAIT', 'learning rust'],
 ];

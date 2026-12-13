@@ -35,11 +35,28 @@ export function createCommands(io) {
       run() {
         return block(
           hot('Vidhu Sinha'), '\n',
-          'AI / LLM Engineer\n\n',
-          'I build LLM agents that turn messy forms and documents into structured data.\n',
+          'Lead AI Engineer @ Altiusoft\n\n',
+          'Built Clarion, Eklavya and Talent AI from scratch (try ', cmdButton('altiusoft'), ').\n',
+          'Day to day: LLM agents, document AI with OCR and RAG, LLM observability.\n',
           'On the side: Casii, on-device Hinglish speech AI for iPhone.\n',
           'Currently learning Rust.\n\n',
           dim('habits: automate anything I do twice, keep personal data on-device,\n        pair-program with Claude Code'),
+        );
+      },
+    },
+
+    altiusoft: {
+      desc: 'the day job: Lead AI Engineer',
+      run() {
+        return block(
+          hot('Lead AI Engineer @ Altiusoft'), '\n',
+          dim('three products, built from scratch:'), '\n\n',
+          kv([
+            [hot('clarion'), 'meeting intelligence: transcripts into summaries, insights and action items'],
+            [hot('eklavya'), 'AI product, designed and built from the ground up'],
+            [hot('talent-ai'), 'AI product, designed and built from the ground up'],
+          ]),
+          '\nstack: Python, FastAPI, Azure, Langfuse, Loki. See also ', cmdButton('work'), '.',
         );
       },
     },
@@ -101,6 +118,7 @@ export function createCommands(io) {
       run() {
         return block(
           kv([
+            [hot('altiusoft'), 'Lead AI Engineer: built Clarion, Eklavya and Talent AI from scratch'],
             [hot('agents'), 'LLM agents that turn messy forms and documents into structured data'],
             [hot('documents'), 'OCR pipelines on Azure Document Intelligence, with RAG on top'],
             [hot('observability'), 'tracing with Langfuse; platform health checks on Loki logs'],
@@ -185,7 +203,7 @@ export function createCommands(io) {
       hidden: true,
       run() {
         return block(
-          [['about.txt', 'whoami'], ['casii/', 'casii'], ['greenroom/', 'greenroom'], ['dsa/', 'neetcode'], ['contact.txt', 'contact']]
+          [['about.txt', 'whoami'], ['altiusoft/', 'altiusoft'], ['casii/', 'casii'], ['greenroom/', 'greenroom'], ['dsa/', 'neetcode'], ['contact.txt', 'contact']]
             .map(([file, cmd], i) => [i ? '  ' : '', cmdButton(cmd, file)]),
         );
       },
@@ -197,7 +215,7 @@ export function createCommands(io) {
         const file = args[0] || '';
         if (file === 'about.txt') return commands.whoami.run([]);
         if (file === 'contact.txt') return commands.contact.run([]);
-        if (['casii', 'casii/', 'greenroom', 'greenroom/', 'dsa', 'dsa/'].includes(file)) return block(`cat: ${file}: Is a directory. Try `, cmdButton(file.replace('/', '').replace('dsa', 'neetcode')), '.');
+        if (['altiusoft', 'altiusoft/', 'casii', 'casii/', 'greenroom', 'greenroom/', 'dsa', 'dsa/'].includes(file)) return block(`cat: ${file}: Is a directory. Try `, cmdButton(file.replace('/', '').replace('dsa', 'neetcode')), '.');
         return block(`cat: ${file || 'missing file operand'}${file ? ': No such file' : ''}. Try `, cmdButton('ls'), '.');
       },
     },

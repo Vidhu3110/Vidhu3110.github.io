@@ -1036,3 +1036,11 @@ html.reduced .crt::before, html.reduced .crt::after { display: none; }
   .crt, .cursor, .status, .hero__gl, .boot, .term { display: none !important; }
   html, body { background: #fff; color: #000; }
 }
+
+/* altiusoft work section ------------------------------------------------- */
+.work__lede { max-width: var(--measure); margin: 0 0 2rem; color: var(--text); }
+.units--products { gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.units--products .unit { border-left-color: var(--fg); box-shadow: inset 1px 0 0 0 var(--fg), -6px 0 18px -10px var(--fg); }
+.units--products .unit h3 { text-shadow: 0 0 .5em rgb(var(--fg-rgb) / .45); }
+.unit__tag { display: inline-block; white-space: nowrap; margin: .3rem 0 0 .6ch; line-height: 1.5; padding: 0 .6ch; font-size: .85em; color: var(--bg); background: var(--fg); border-radius: 2px; }
+.work__sub { margin: 3rem 0 1.5rem; font-size: var(--step--1); font-weight: 400; color: var(--muted); }

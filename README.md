@@ -1,6 +1,6 @@
 # vidhu@crt
 
-Personal site of Vidhu Sinha, AI / LLM Engineer. Meant to be published as the GitHub Pages
+Personal site of Vidhu Sinha, Lead AI Engineer @ Altiusoft. Meant to be published as the GitHub Pages
 user site `Vidhu3110.github.io`.
 
 It's a phosphor CRT terminal: Devanagari rain rendered on a 2D canvas and pushed through a
